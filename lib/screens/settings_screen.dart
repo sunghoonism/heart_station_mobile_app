@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
@@ -182,9 +182,11 @@ iOS: $appStoreUrl
 ''';
 
     try {
-      await Share.share(
-        shareText,
-        subject: '$appName 앱을 공유합니다',
+      await SharePlus.instance.share(
+        ShareParams(
+          text: shareText,
+          subject: '$appName 앱을 공유합니다',
+        ),
       );
     } catch (e) {
       if (context.mounted) {

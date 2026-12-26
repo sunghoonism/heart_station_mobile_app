@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -25,9 +25,11 @@ class EncouragementResultScreen extends StatelessWidget {
 ''';
 
     try {
-      await Share.share(
-        shareText,
-        subject: '마음 충전소의 응원 메시지를 공유합니다',
+      await SharePlus.instance.share(
+        ShareParams(
+          text: shareText,
+          subject: '마음 충전소의 응원 메시지를 공유합니다',
+        ),
       );
     } catch (e) {
       if (context.mounted) {
